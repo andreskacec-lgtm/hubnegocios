@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Navaja | Barbería & Estilo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            hover: '#B08D4B',
+                            light: '#E8D2A6'
+                        },
+                        dark: {
+                            bg: '#0A0A0A',
+                            surface: '#141414',
+                            card: '#1A1A1A',
+                            border: '#333333'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.7)), url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=2000&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for inputs */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.8) sepia(1) saturate(3) hue-rotate(35deg); /* Make icon gold-ish */
+            cursor: pointer;
+        }
+        select option {
+            background-color: #1A1A1A;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-gray-300 font-sans antialiased selection:bg-gold selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="ph ph-scissors text-gold text-3xl"></i>
+                    <span class="font-serif text-2xl font-bold text-white tracking-wide">DON NAVAJA</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" class="text-sm uppercase tracking-wider hover:text-gold transition-colors">Servicios</a>
+                    <a href="#reservar" class="text-sm uppercase tracking-wider hover:text-gold transition-colors">Reservar</a>
+                    <a href="#contacto" class="text-sm uppercase tracking-wider hover:text-gold transition-colors">Contacto</a>
+                    <a href="#reservar" class="bg-gold hover:bg-gold-hover text-black px-6 py-2.5 rounded font-medium transition-all transform hover:-translate-y-0.5 shadow-lg shadow-gold/20">Agendar Cita</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-surface border-t border-dark-border absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#servicios" class="block px-3 py-3 text-base uppercase tracking-wider hover:text-gold border-b border-dark-border/50">Servicios</a>
+                <a href="#reservar" class="block px-3 py-3 text-base uppercase tracking-wider hover:text-gold border-b border-dark-border/50">Reservar</a>
+                <a href="#contacto" class="block px-3 py-3 text-base uppercase tracking-wider hover:text-gold">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto pt-20">
+            <span class="text-gold tracking-[0.2em] uppercase text-sm font-semibold mb-4 block">Barbería & Estilo</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-6 leading-tight">
+                Estilo clásico,<br>
+                <span class="italic text-gold">cortes que marcan.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Una experiencia de barbería tradicional con manos expertas, navaja caliente y atención al detalle.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#reservar" class="w-full sm:w-auto bg-gold hover:bg-gold-hover text-black px-8 py-4 rounded font-semibold transition-all transform hover:-translate-y-1 shadow-xl shadow-gold/20 flex items-center justify-center gap-2">
+                    <i class="ph ph-calendar-plus text-xl"></i>
+                    Reservar cita
+                </a>
+                <a href="https://wa.me/573012897680" target="_blank" class="w-full sm:w-auto bg-transparent border border-gray-400 hover:border-white text-white px-8 py-4 rounded font-semibold transition-all flex items-center justify-center gap-2 hover:bg-white/5">
+                    <i class="ph ph-whatsapp-logo text-xl"></i>
+                    Hablar por WhatsApp
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#servicios" class="text-gray-400 hover:text-gold transition-colors">
+                <i class="ph ph-caret-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-24 bg-dark-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold tracking-[0.2em] uppercase text-sm font-semibold block mb-2">Lo que hacemos</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-white font-bold mb-4">Carta de servicios</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Servicios pensados para resaltar tu mejor versión, combinando técnicas clásicas con las últimas tendencias.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-scissors text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-white font-bold">Corte Clásico</h3>
+                        <span class="text-gold font-semibold">$25.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Tijera y máquina con acabado a navaja.</p>
+                    <div class="flex items-center text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 30 min
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-mustache text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-white font-bold">Corte + Barba</h3>
+                        <span class="text-gold font-semibold">$38.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Corte completo con perfilado de barba en caliente.</p>
+                    <div class="flex items-center text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 45 min
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-drop text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-white font-bold">Afeitado Tradicional</h3>
+                        <span class="text-gold font-semibold">$22.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Toalla caliente, navaja y aceites premium.</p>
+                    <div class="flex items-center text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 30 min
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-pencil-line text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-white font-bold">Diseño & Línea</h3>
+                        <span class="text-gold font-semibold">$30.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Cortes con diseño personalizado y líneas precisas.</p>
+                    <div class="flex items-center text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 40 min
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-paint-brush text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-white font-bold">Tinte de Barba</h3>
+                        <span class="text-gold font-semibold">$35.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Color uniforme y duradero con productos de calidad.</p>
+                    <div class="flex items-center text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 45 min
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden border-gold/30">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-crown text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-gold font-bold">Ritual VIP</h3>
+                        <span class="text-gold font-semibold">$50.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Corte premium, barba, mascarilla facial y masaje capilar.</p>
+                    <div class="flex items-center text-xs text-gold uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 60 min
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-smiley text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-white font-bold">Corte Niño</h3>
+                        <span class="text-gold font-semibold">$18.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Para los más pequeños, paciencia y estilo.</p>
+                    <div class="flex items-center text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 25 min
+                    </div>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="bg-dark-card border border-dark-border p-8 rounded hover:border-gold/50 transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-eye text-6xl text-gold"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif text-white font-bold">Cejas</h3>
+                        <span class="text-gold font-semibold">$15.000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 min-h-[40px]">Perfilado masculino con cera o navaja.</p>
+                    <div class="flex items-center text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                        <i class="ph ph-clock mr-2"></i> 15 min
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="reservar" class="py-24 bg-dark-surface">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-dark-bg border border-dark-border rounded-xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Background decoration -->
+                <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-gold rounded-full blur-3xl opacity-5 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-white rounded-full blur-3xl opacity-5 pointer-events-none"></div>
+
+                <div class="text-center mb-10 relative z-10">
+                    <span class="text-gold tracking-[0.2em] uppercase text-sm font-semibold block mb-2">Agenda tu cita</span>
+                    <h2 class="font-serif text-3xl md:text-4xl text-white font-bold mb-4">Reserva tu hora</h2>
+                    <p class="text-gray-400">Elige servicio, fecha y hora. Te confirmaremos tu cita al instante por WhatsApp.</p>
+                </div>
+
+                <form id="booking-form" class="relative z-10 space-y-6">
+                    <div>
+                        <label for="nombre" class="block text-sm font-medium text-gray-400 mb-2">Tu nombre</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="ph ph-user text-gray-500"></i>
+                            </div>
+                            <input type="text" id="nombre" required placeholder="Ej. Juan Pérez" class="w-full bg-dark-card border border-dark-border text-white rounded p-3 pl-11 focus:outline-none focus:border-gold transition-colors placeholder-gray-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="servicio" class="block text-sm font-medium text-gray-400 mb-2">Servicio</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="ph ph-scissors text-gray-500"></i>
+                            </div>
+                            <select id="servicio" required class="w-full bg-dark-card border border-dark-border text-white rounded p-3 pl-11 appearance-none focus:outline-none focus:border-gold transition-colors">
+                                <option value="" disabled selected>Selecciona un servicio</option>
+                                <option value="Corte Clásico">Corte Clásico - $25.000 (30 min)</option>
+                                <option value="Corte + Barba">Corte + Barba - $38.000 (45 min)</option>
+                                <option value="Afeitado Tradicional">Afeitado Tradicional - $22.000 (30 min)</option>
+                                <option value="Diseño & Línea">Diseño & Línea - $30.000 (40 min)</option>
+                                <option value="Tinte de Barba">Tinte de Barba - $35.000 (45 min)</option>
+                                <option value="Ritual VIP">Ritual VIP - $50.000 (60 min)</option>
+                                <option value="Corte Niño">Corte Niño - $18.000 (25 min)</option>
+                                <option value="Cejas">Cejas - $15.000 (15 min)</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                                <i class="ph ph-caret-down text-gray-500"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fecha" class="block text-sm font-medium text-gray-400 mb-2">Fecha</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i class="ph ph-calendar text-gray-500"></i>
+                                </div>
+                                <input type="date" id="fecha" required class="w-full bg-dark-card border border-dark-border text-white rounded p-3 pl-11 focus:outline-none focus:border-gold transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="hora" class="block text-sm font-medium text-gray-400 mb-2">Hora</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i class="ph ph-clock text-gray-500"></i>
+                                </div>
+                                <select id="hora" required class="w-full bg-dark-card border border-dark-border text-white rounded p-3 pl-11 appearance-none focus:outline-none focus:border-gold transition-colors">
+                                    <option value="" disabled selected>Elige una hora</option>
+                                    <option value="09:00 AM">09:00 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="01:00 PM">01:00 PM (13:00)</option>
+                                    <option value="02:00 PM">02:00 PM (14:00)</option>
+                                    <option value="03:00 PM">03:00 PM (15:00)</option>
+                                    <option value="04:00 PM">04:00 PM (16:00)</option>
+                                    <option value="05:00 PM">05:00 PM (17:00)</option>
+                                    <option value="06:00 PM">06:00 PM (18:00)</option>
+                                    <option value="07:00 PM">07:00 PM (19:00)</option>
+                                    <option value="08:00 PM">08:00 PM (20:00)</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                                    <i class="ph ph-caret-down text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebd5a] text-white py-4 rounded font-semibold transition-all transform hover:-translate-y-1 shadow-lg shadow-[#25D366]/20 flex justify-center items-center gap-2 text-lg">
+                            <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                            Reservar por WhatsApp
+                        </button>
+                        <p class="text-center text-gray-500 text-xs mt-3">Te conectaremos con la barbería de inmediato.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contacto" class="py-24 bg-dark-bg border-t border-dark-border relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Info -->
+                <div>
+                    <span class="text-gold tracking-[0.2em] uppercase text-sm font-semibold block mb-2">Visítanos</span>
+                    <h2 class="font-serif text-4xl text-white font-bold mb-8">Encuéntranos</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4 group">
+                            <div class="bg-dark-card p-3 rounded text-gold group-hover:bg-gold group-hover:text-black transition-colors">
+                                <i class="ph ph-map-pin text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Dirección</h4>
+                                <p class="text-gray-400">Cra. 15 #93-47, Zona Norte</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 group">
+                            <div class="bg-dark-card p-3 rounded text-gold group-hover:bg-gold group-hover:text-black transition-colors">
+                                <i class="ph ph-clock text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Horarios</h4>
+                                <p class="text-gray-400">Lun – Sáb · 9:00 am – 8:00 pm</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group cursor-pointer" onclick="window.open('https://wa.me/573012897680', '_blank')">
+                            <div class="bg-dark-card p-3 rounded text-gold group-hover:bg-[#25D366] group-hover:text-white transition-colors">
+                                <i class="ph ph-whatsapp-logo text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">WhatsApp</h4>
+                                <p class="text-gray-400 group-hover:text-white transition-colors">+57 301 289 7680 <span class="text-xs text-gold ml-2 uppercase tracking-wide">Escríbenos</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group cursor-pointer" onclick="window.open('https://instagram.com/donnavaja.bb', '_blank')">
+                            <div class="bg-dark-card p-3 rounded text-gold group-hover:bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] group-hover:text-white transition-all">
+                                <i class="ph ph-instagram-logo text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Instagram</h4>
+                                <p class="text-gray-400 group-hover:text-white transition-colors">@donnavaja.bb</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decorative Image / Map Placeholder -->
+                <div class="relative h-[400px] lg:h-[500px] rounded-xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1000&auto=format&fit=crop" alt="Don Navaja Local" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent"></div>
+                    
+                    <!-- Floating overlay card -->
+                    <div class="absolute bottom-6 left-6 right-6 bg-dark-surface/90 backdrop-blur-sm border border-dark-border p-6 rounded text-center">
+                        <i class="ph ph-scissors text-gold text-3xl mb-2"></i>
+                        <h3 class="font-serif text-xl text-white font-bold">El templo del estilo</h3>
+                        <p class="text-sm text-gray-400 mt-1">Te esperamos en la Zona Norte.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg border-t border-dark-border py-8 text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
+            <div class="flex items-center gap-2 mb-4">
+                <i class="ph ph-scissors text-gold text-xl"></i>
+                <span class="font-serif text-xl font-bold text-white tracking-wide">DON NAVAJA</span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2026 Don Navaja. Hecho con estilo.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para interactividad -->
+    <script>
+        // Formatear fecha para evitar fechas pasadas en el input
+        const dateInput = document.getElementById('fecha');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Lógica de Envío a WhatsApp
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const servicioSelect = document.getElementById('servicio');
+            const servicio = servicioSelect.options[servicioSelect.selectedIndex].text;
+            const fecha = document.getElementById('fecha').value;
+            const horaSelect = document.getElementById('hora');
+            const hora = horaSelect.options[horaSelect.selectedIndex].text;
+
+            // Formatear la fecha para que sea más legible (Ej: 25/12/2026)
+            const [year, month, day] = fecha.split('-');
+            const fechaFormateada = `${day}/${month}/${year}`;
+
+            // Número de WhatsApp (de la info entregada)
+            const telefono = "573012897680"; 
+            
+            // Construir el mensaje
+            const mensaje = `Hola Don Navaja 💈.%0A%0AMi nombre es *${nombre}*.%0AQuiero agendar una cita para el servicio de:%0A✂️ *${servicio}*%0A%0APara el día 📅 *${fechaFormateada}* a las ⏰ *${hora}*.%0A%0A¡Quedo atento a la confirmación!`;
+
+            // Crear el link de WhatsApp y abrirlo
+            const whatsappUrl = `https://wa.me/${telefono}?text=${mensaje}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Navbar bg change on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-dark-bg/95', 'backdrop-blur-md', 'border-b', 'border-dark-border', 'shadow-lg');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('bg-dark-bg/95', 'backdrop-blur-md', 'border-b', 'border-dark-border', 'shadow-lg');
+                nav.classList.add('bg-transparent');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
